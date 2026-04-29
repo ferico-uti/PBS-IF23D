@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AuthDto } from './dto/auth.dto';
 
@@ -13,7 +13,16 @@ export class AuthService {
     };
 
     return {
-      access_token: this.jwtService.sign(payload),
+      success: true,
+      message: 'Access Token Berhasil Dibuat',
+      metadata: {
+        status: HttpStatus.CREATED,
+      },
+      data: {
+        access_token: this.jwtService.sign(payload),
+        token_type: 'Bearer',
+        expires_in: 60, // detik
+      },
     };
   }
 }
