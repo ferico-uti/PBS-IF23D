@@ -3,17 +3,20 @@ import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { JwtStrategy } from './jwt.strategy';
+import { JwtAccessStrategy } from './strategies/jwt-access.strategy';
 
 @Module({
+  // import passport dan jwt (untuk buat token)
   imports: [
-    PassportModule.register({ defaultStrategy: 'jwt' }),
+    // cek kesesuaian dengan jwt.guard
+    PassportModule.register({}),
+    // cek kesesuian dengan jwt.strategy
     JwtModule.register({
-      secret: 'IF23D',
+      secret: 'Access-IF23D',
       signOptions: { expiresIn: '1m' },
     }),
   ],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthService, JwtAccessStrategy],
   controllers: [AuthController],
   exports: [PassportModule, JwtModule],
 })
