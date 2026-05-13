@@ -16,7 +16,7 @@ code .
 
 ### 2. Project Setup
 
-- Ubah file `.env.example` menjadi `.env` (pada folder kategori)
+- Ubah file `.env.example` menjadi `.env` (pada folder `kategori`)
 
 - Sesuaikan konfigurasi postgresql `DATABASE_URL` pada perangkat PC/Laptop.
 
@@ -24,7 +24,7 @@ code .
   DATABASE_URL="postgresql://postgres:postgres@localhost:5432/db_if23d_3001?schema=public"
   ```
 
-- Jalankan perintah migrasi database pada terminal VSCode(jika database belum ada pada perangkat PC/Laptop)
+- Jalankan perintah migrasi database pada terminal VSCode (jika database belum ada pada perangkat PC/Laptop)
   ```bash
   npx prisma migrate dev
   ```
