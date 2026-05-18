@@ -24,9 +24,6 @@ export class JwtAccessStrategy extends PassportStrategy(
 
   // fungsi untuk validasi jwt
   validate(payload: JwtPayload) {
-    return {
-      username: payload.username,
-      password: payload.password,
-    };
+    return payload;
   }
 }

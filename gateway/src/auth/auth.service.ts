@@ -1,4 +1,4 @@
-import { HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import { HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AuthDto } from './dto/auth.dto';
 
@@ -10,11 +10,11 @@ export class AuthService {
   login(dto: AuthDto) {
     // jika username dan password tidak valid
     if (dto.username !== 'admin' || dto.password !== 'admin123') {
-      throw new NotFoundException({
+      throw new UnauthorizedException({
         success: false,
         message: 'Data User / Password Tidak Valid !',
         metadata: {
-          status: HttpStatus.NOT_FOUND,
+          status: HttpStatus.UNAUTHORIZED,
         },
       });
     }
@@ -34,9 +34,39 @@ export class AuthService {
         status: HttpStatus.CREATED,
       },
       data: {
-        access_token: this.jwtService.sign(payload),
-        token_type: 'Bearer',
-        expires_in: 60,
+        access_token: this.jwtService.sign(dto, {
+          secret: 'Access-IF23D',
+          expiresIn: '1m',
+        }),
+
+        refresh_token: this.jwtService.sign(payload, {
+          secret: 'Refresh-IF23D',
+          expiresIn: '3m',
+        }),
+
+        // token_type: 'Bearer',
+        // expires_in: 60,
+      },
+    };
+  }
+
+  refresh(user: AuthDto) {
+    const payload = {
+      username: user.username,
+      password: user.password,
+    };
+
+    return {
+      success: true,
+      message: 'Access Token Berhasil Dibuat',
+      metadata: {
+        status: HttpStatus.CREATED,
+      },
+      data: {
+        access_token: this.jwtService.sign(payload, {
+          secret: 'Access-IF23D',
+          expiresIn: '1m',
+        }),
       },
     };
   }
